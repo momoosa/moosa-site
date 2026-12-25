@@ -241,8 +241,10 @@ ${N > 1 ? `<div class="dots glass">${slides.map((_, i) => `<span class="dot" sty
         const b = list(d.buttons).map(x => btn(x, root)).join('');
         return b && `<div class="cta-row">${b}</div>`;
       }
-      default:
-        return `<article class="tc tc-text${d.grad ? ` grad-${d.grad}` : ''}" style="${style}"><div class="tx"><p class="label">${esc(d.kicker || '')}</p><h2 class="tl">${text}</h2>${d.note ? `<p class="sb">${esc(sub(d.note))}</p>` : ''}</div></article>`;
+      default: {
+        const pills = list(d.buttons).map(b => { const [label, href] = b.split('|').map(s => s.trim()); return pill(label, href, root); }).join('');
+        return `<article class="tc tc-text${d.grad ? ` grad-${d.grad}` : ''}" style="${style}"><div class="tx"><p class="label">${esc(d.kicker || '')}</p><h2 class="tl">${text}</h2>${d.note ? `<p class="sb">${esc(sub(d.note))}</p>` : ''}${pills && `<div class="pills">${pills}</div>`}</div></article>`;
+      }
     }
   };
 

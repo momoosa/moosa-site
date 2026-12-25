@@ -117,6 +117,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);font-weight:600;padding:.1e
 .tc-text .tl{font-size:clamp(30px,3.2vw,44px);letter-spacing:-.05em}
 .tc-text .sb{max-width:none}
 .tc-text .tx{position:static;padding:26px 28px 28px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pills .get,.pills .get+.get{display:inline-flex;margin-left:0}
 
 /* ==== Drone card ==== */
 .slides,.shade,.slide{position:absolute;inset:0}
@@ -196,7 +197,6 @@ a.size:hover{filter:brightness(1.12)}
 @media (max-width:1100px){
   .grid>.tc{grid-column:span 6}
   .grid>.tc-media{grid-column:1/-1}
-  .grid>.tc-text{grid-column:1/-1}
 }
 @media (max-width:1200px){.phone.shot{height:224px}}
 /* ==== Phone ==== */

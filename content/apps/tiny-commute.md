@@ -1,7 +1,7 @@
 ---
 title: Tiny Commute
 kicker: Game · pixel art
-tagline: Draw the roads. Get everyone to work.
+tagline: Draw the roads, guide the planes in, and get everyone to work.
 background: #E9E6DA
 text: dark
 strip: Twelve pixel-art cities
@@ -18,6 +18,9 @@ A calm, clever puzzle about traffic. Houses pop up, factories open, and little c
 
 ## Every city plays differently.
 Boats and level crossings in Gent. Canal rings and ferries in Amsterdam. Floods in Bangkok, lava in Reykjavík, hills in San Francisco, and one-way streets in Marrakech.
+
+## Run flight control too.
+When an airport opens in Gent, the planes are yours to land. Drag a line from a plane to the runway and it follows it down. Tap one to make it circle while you think. Let two meet and it's a bonk, not a crash.
 
 ## Build, adapt, upgrade.
 Each week brings a choice: more road, a bridge, a tram line, air traffic control. Today's quiet street is tomorrow's jam.
