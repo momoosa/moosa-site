@@ -1,31 +1,29 @@
 ---
 title: Tiny Commute
 kicker: Game · pixel art
-tagline: Draw the roads. Keep a canal city moving.
+tagline: Draw the roads. Get everyone to work.
 background: #E9E6DA
 text: dark
-strip: A playable canal city
+strip: Twelve pixel-art cities
 icon: tiny-commute
-visual: tiny-commute-scene
+video: apps/tiny-commute.mp4
+frame: none
 store: coming soon
 facts:
   - Platform | iPhone and iPad
-  - Cities | 7 planned, Gent playable
-  - Pace | Relaxed, Normal, Hard
+  - Cities | 12, with Gent and Amsterdam free
+  - Pace | Cosy, Relaxed, Normal, Hard
 ---
-A calm traffic puzzle in the spirit of Mini Motorways, set in Ghent. Houses ask for rides, you lay the paths, cyclists do the rest.
+A calm, clever puzzle about traffic. Houses pop up, factories open, and little coloured cars need to get from one to the other. You have a few road tiles and a growing town.
 
-## Draw a path. Watch them ride.
-Houses and destinations appear. You connect them with roads, bridges and fietsstraten, drawn with a finger. Roads grow out in steps, new tiles bump into place, and a moving light runs along each new connection. Riders wait as little pins on the front of their building. Let one wait too long and the day is over.
+## Every city plays differently.
+Boats and level crossings in Gent. Canal rings and ferries in Amsterdam. Floods in Bangkok, lava in Reykjavík, hills in San Francisco, and one-way streets in Marrakech.
 
-## Guide the planes in.
-Two airports with separate arrival and departure runways. Collisions are a comedic bonk, not a crash.
+## Build, adapt, upgrade.
+Each week brings a choice: more road, a bridge, a tram line, air traffic control. Today's quiet street is tomorrow's jam.
 
-## Bridges that open.
-Trams run the lines. Boats work the canals, and the bridges open for them.
+## Play your way.
+Four difficulties, from Cosy, where you can't lose, to Hard. A daily challenge gives everyone the same city, whether they own it or not.
 
-## Rain, seasons, Feesten.
-Weather, day and night, and a Gentse Feesten festival event change the city as the weeks pass.
-
-## Seven cities. One open so far.
-Pick a city on a pixel globe. Gent is playable now; the rest are coming soon, each previewed with its own mix of vehicles.
+## Fair to play.
+No ads, no tracking, no accounts and no waiting for timers.

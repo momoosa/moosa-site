@@ -110,8 +110,16 @@ function build() {
     if (!fs.existsSync(f)) { warnings.push(`missing icon "${name}"`); return ''; }
     return fs.readFileSync(f, 'utf8');
   };
-  // What fills an app's card and page header: a real screenshot or a drawing from templates/visuals.
+  // What fills an app's card and page header: a video, a real screenshot or a drawing from templates/visuals.
   const visual = (d, root) => {
+    if (d.video) {
+      // Safari only plays video from a server that sends it in parts, which Cloudflare's static hosting doesn't, so the script in shell() loads the whole file.
+      // The still next to it (same name, .jpg) shows until the video plays, and instead of it for people who ask for less motion.
+      const still = d.video.replace(/\.\w+$/, '.jpg');
+      for (const f of [d.video, still]) if (!fs.existsSync(P('static', f))) warnings.push(`static/${f} is missing`);
+      const v = `<video muted loop playsinline preload="none" poster="${esc(url(still, root))}" data-src="${esc(url(d.video, root))}" aria-label="${esc(`${d.title} in use`)}"></video>`;
+      return d.frame === 'none' ? `<div class="film">${v}</div>` : `<div class="phone shot">${v}</div>`;
+    }
     if (d.screenshot) return `<div class="phone shot">${img(d.screenshot, root, `${d.title} screenshot`)}</div>`;
     const name = d.visual;
     if (!name) return '';
@@ -169,6 +177,7 @@ ${extraCss ? `<style>${extraCss}</style>` : ''}
 </div></header>
 ${body}
 <footer class="foot"><span>© ${site.year} ${esc(site.name)}</span><span>${esc(site.tagline || '')}</span></footer>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var o=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;v.seen=e.isIntersecting;if(!v.seen)return v.pause();if(v.src)return void v.play().catch(function(){});if(v.wait)return;v.wait=1;fetch(v.dataset.src).then(function(r){if(!r.ok)throw r;return r.blob()}).then(function(b){v.src=URL.createObjectURL(b);if(v.seen)v.play().catch(function(){})}).catch(function(){})})});document.querySelectorAll('.art video,.app-visual video').forEach(function(v){o.observe(v)})}</script>
 <script>document.querySelector('.tt').addEventListener('click',function(){var d=document.documentElement.dataset;d.theme=d.theme==='light'?'dark':'light';try{localStorage.setItem('theme',d.theme)}catch(e){}})</script>
 </body>
 </html>
@@ -233,7 +242,7 @@ ${N > 1 ? `<div class="dots glass">${slides.map((_, i) => `<span class="dot" sty
         return b && `<div class="cta-row">${b}</div>`;
       }
       default:
-        return `<article class="tc tc-text${d.grad ? ` grad-${d.grad}` : ''}" style="${style}"><div class="tx"><p class="label">${esc(d.kicker || '')}</p><h2 class="tl">${text}</h2></div></article>`;
+        return `<article class="tc tc-text${d.grad ? ` grad-${d.grad}` : ''}" style="${style}"><div class="tx"><p class="label">${esc(d.kicker || '')}</p><h2 class="tl">${text}</h2>${d.note ? `<p class="sb">${esc(sub(d.note))}</p>` : ''}</div></article>`;
     }
   };
 

@@ -1,24 +1,27 @@
 ---
 title: Momentum
 kicker: iOS · Goals
-tagline: Earn your screen time by working on your goals.
+tagline: Uses your calendar, location and weather to create the perfect moment.
 background: #0A7EA4, #065A76, #064A62
-strip: Goals that pay you back
+strip: Goals that fit the moment
 icon: momentum
-screenshot: apps/momentum-screen.jpg
+video: apps/momentum-moment.mp4
 store: coming soon
 facts:
   - Platform | iPhone
-  - Signals | 5 per moment
-  - Behind the wall | 4 apps
+  - Stickers | 8 to build a moment with
+  - On screen | The three goals that fit now
 ---
-Set weekly targets on a handful of goals. Momentum reads five signals, ranks your goals against the moment and shows the three that fit. Finish a session, bank points, and spend them on the apps you put behind a wall.
+Tell Momentum when a goal should come up, and it waits for that moment. A run on a dry morning. A book on a rainy evening at home. Something short when the next meeting is 20 minutes away.
 
-## Five signals. Three goals.
-The app states the condition, then the consequence. Everything it infers is labelled as a guess, and any row you override stays yours for the day.
+## Build a moment from stickers.
+Where you are, the time of day, the weather, your calendar, how you feel, before bed, a Focus mode, or another goal. Tap a few and the scene fills in as you go, with a sentence that says exactly when it will happen.
 
-## Points are the only currency.
-Reddit, X, YouTube and TikTok sit behind a wall. Time blocks cost points, priced so the long binge costs the most per minute. Reddit: 15 min = 25 pts, 30 min = 55 pts, 60 min = 120 pts.
+## Three goals, not thirty.
+Momentum looks at the moment you are in and puts the three goals that fit at the top, with the reason next to each one.
 
-## Stopping early keeps what you banked.
-No streak-shaming, no loss framing. Quitting early never takes points away; it just leaves the bonus behind. A live figure never rounds a half point.
+## It reads times, not titles.
+For a moment, a free gap in your calendar is all it needs. The times count, never what the meeting is about.
+
+## Earn your apps, if you want to.
+Pair the apps that distract you with a goal. They open while you work on it, or for a few minutes you earn by finishing on time. It is optional, and nothing leaves your phone.
