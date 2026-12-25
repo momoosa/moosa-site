@@ -32,7 +32,7 @@ and prints a list of what is missing. So the site is safe to publish before ever
 ## Add an app
 
 1. Copy `content/apps/momentum.md` to `content/apps/my-app.md` and edit it.
-2. Add `content/cards/07-my-app.md`:
+2. Add `content/cards/08-my-app.md`:
 
 ```
 ---

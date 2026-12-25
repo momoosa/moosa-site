@@ -74,7 +74,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);font-weight:600;padding:.1e
 .av{flex:none;width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0d7377,#3fd6db);border:2px solid rgba(255,255,255,.55);box-shadow:0 10px 30px -8px var(--shadow)}
 
 /* ==== Home: story cards. --w and --h come from `size:` in the card file ==== */
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:150px;grid-auto-flow:dense;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);grid-auto-flow:dense;gap:16px}
 .tc{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;grid-column:span var(--w);grid-row:span var(--h);background:var(--card);color:var(--ink);border:1px solid var(--tile-bd);box-shadow:0 28px 54px -26px var(--shadow)}
 .tc.keep-dark{color:#fff;border-color:rgba(255,255,255,.18)}
 .tc-link{position:absolute;inset:0;z-index:2;border-radius:inherit}
@@ -116,6 +116,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);font-weight:600;padding:.1e
 .grad-lime::after,.grad-orange::after{content:"";position:absolute;right:-60px;bottom:-70px;width:260px;height:260px;border-radius:50%;z-index:-1;background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.35)}
 .tc-text .tl{font-size:clamp(30px,3.2vw,44px);letter-spacing:-.05em}
 .tc-text .sb{max-width:none}
+.tc-text .tx{position:static;padding:26px 28px 28px}
 
 /* ==== Drone card ==== */
 .slides,.shade,.slide{position:absolute;inset:0}
@@ -195,7 +196,7 @@ a.size:hover{filter:brightness(1.12)}
 @media (max-width:1100px){
   .grid>.tc{grid-column:span 6}
   .grid>.tc-media{grid-column:1/-1}
-  .grid>.tc-text{grid-row:span 3}
+  .grid>.tc-text{grid-column:1/-1}
 }
 @media (max-width:1200px){.phone.shot{height:224px}}
 /* ==== Phone ==== */
@@ -208,7 +209,7 @@ a.size:hover{filter:brightness(1.12)}
   .av{width:52px;height:52px;font-size:22px}
   .grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
   .grid>.tc{grid-column:auto;grid-row:auto;min-height:540px}
-  .grid>.tc-media{min-height:420px}.grid>.tc-text{min-height:300px}
+  .grid>.tc-media{min-height:420px}.grid>.tc-text{min-height:0}
   .slide .cap{bottom:148px}
   .get+.get{display:none}
   .tl{font-size:38px}.tc-text .tl{font-size:34px}

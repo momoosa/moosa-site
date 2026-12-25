@@ -246,7 +246,7 @@ ${N > 1 ? `<div class="dots glass">${slides.map((_, i) => `<span class="dot" sty
     }
   };
 
-  fs.rmSync(P('dist'), { recursive: true, force: true });
+  fs.rmSync(P('dist'), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); // retries: a running preview may be writing here
   fs.mkdirSync(P('dist'), { recursive: true });
   fs.cpSync(P('static'), P('dist'), { recursive: true });
 

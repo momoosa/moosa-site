@@ -1,5 +1,5 @@
 ---
 type: app
-app: acorn-alpaca
+app: acorn
 size: 4x3
 ---

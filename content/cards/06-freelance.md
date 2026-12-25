@@ -1,7 +1,7 @@
 ---
 type: text
 grad: lime
-size: 4x3
+size: 12x1
 kicker: Freelance · part-time
 note: Based in Ghent, Belgium. Open to part-time work alongside Mediahuis. UK and Belgian citizen, so no visa needed in the UK or EU.
 ---
