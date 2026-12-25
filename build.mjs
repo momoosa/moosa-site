@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
+import { readShop, readLinks, stamp } from './prints.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const P = (...a) => path.join(ROOT, ...a);
@@ -19,7 +20,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const list = v => (Array.isArray(v) ? v : v ? [v] : []);
 
 // Tiny front matter parser: `key: value` and `key:` followed by `  - item` lines.
-function parse(src) {
+export function parse(src) {
   src = src.replace(/\r\n/g, '\n');
   const m = src.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!m) return { data: {}, body: src.trim() };
@@ -70,6 +71,24 @@ function build() {
     return { data: { ...app.data, link: `apps/${app.slug}/`, ...c.data }, body: c.body || app.data.tagline || '' };
   });
   const nav = cards.filter(c => c.data.type === 'app').map(c => `${c.data.title} | ${c.data.link}`);
+
+  // The print shop. The page is published only once every price, checkout link and [PLACEHOLDER] is filled in.
+  const printsFile = P('content/prints.md');
+  const prints = fs.existsSync(printsFile) ? parse(fs.readFileSync(printsFile, 'utf8')) : null;
+  let shop = null, shopOpen = false;
+  if (prints) {
+    shop = readShop(prints.data);
+    const links = readLinks(P('content/print-links.json'));
+    for (const i of shop.items) { const l = links[i.id]; if (l && i.cents && l.stamp === stamp(i, shop)) { i.url = l.url; i.live = l.mode === 'live'; } }
+    const todo = [...new Set(`${JSON.stringify(prints.data)}\n${prints.body}`.match(new RegExp(PLACEHOLDER, 'g')) || [])];
+    const waiting = shop.items.filter(i => !i.live).length;
+    if (waiting) todo.push(`${waiting} live checkout links (npm run stripe)`);
+    if (!shop.items.length) todo.push('photos and sizes');
+    shopOpen = !todo.length;
+    if (!shopOpen) warnings.push(`prints page left out until it has: ${todo.join(', ')}`);
+  }
+  const showShop = prints && (PREVIEW || shopOpen);
+  if (showShop) nav.push(`${prints.data.title} | prints/`);
   site.year = new Date().getFullYear();
   site.years = site.since ? site.year - Number(site.since) : '';
 
@@ -206,7 +225,7 @@ ${N > 1 ? `<div class="dots glass">${slides.map((_, i) => `<span class="dot" sty
       }
       case 'media': {
         const [label, href] = (list(d.buttons)[0] || '').split('|').map(s => s.trim());
-        return `<article class="tc tc-media keep-dark" style="${style}">${mediaCard(d, root)}${strip(d, root, href ? pill(label, href, root) : '')}</article>`;
+        return `<article class="tc tc-media keep-dark" style="${style}">${mediaCard(d, root)}${strip(d, root, showShop ? pill('Buy prints', 'prints/', root) : href ? pill(label, href, root) : '')}</article>`;
       }
       case 'contact': {
         const b = list(d.buttons).map(x => btn(x, root)).join('');
@@ -265,13 +284,33 @@ ${facts ? `<div class="facts">${facts}</div>` : ''}
     }));
   }
 
+  // prints page
+  if (showShop) {
+    const root = '../', d = prints.data;
+    const buy = i => i.url
+      ? `<a class="size" href="${esc(i.url)}" aria-label="${esc(`Buy ${i.title}, ${i.size}, ${i.price}`)}"><span>${esc(i.size)}</span><b>${esc(i.price)}</b><i>Buy</i></a>`
+      : `<span class="size soon"><span>${esc(i.size)}</span><b>${esc(i.price)}</b><i>Soon</i></span>`;
+    const items = shop.photos.map(p => `<article class="print">${img(p.src, root, p.title).replace('<img ', '<img loading="lazy" ')}<div><h2>${esc(p.title)}</h2>${shop.items.filter(i => i.src === p.src).map(buy).join('')}</div></article>`).join('\n');
+    const tiles = sub(prints.body).split(/\n(?=##\s)/).map(t => { const [h, ...rest] = t.split('\n'); return `<section class="tile"><h2>${inline(h.replace(/^##\s+/, ''))}</h2>${md(rest.join('\n').trim())}</section>`; }).join('\n');
+    write('prints/index.html', shell({
+      title: `${d.title} · ${site.name}`, description: d.tagline || '', root,
+      body: `<section class="top"><div><p class="label">${esc(d.kicker || '')}</p><h1>${esc(d.title)}</h1><p class="lede">${esc(d.tagline || '')}</p></div></section>
+<main class="wrap"><div class="prints">
+${items}
+</div>
+<div class="sections">${tiles}</div>
+</main>`,
+    }));
+  }
+
   console.log(`built ${cards.length} cards, ${apps.length} app pages -> dist/`);
   for (const w of [...new Set(warnings)]) console.log('  ! ' + w);
 }
 
 // ---------- cli ----------
-build();
-if (PREVIEW) {
+const RUN = process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+if (RUN) build();
+if (RUN && PREVIEW) {
   const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.pdf': 'application/pdf', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.webm': 'video/webm', '.svg': 'image/svg+xml' };
   http.createServer((req, res) => {
     let p = decodeURIComponent(req.url.split('?')[0]);

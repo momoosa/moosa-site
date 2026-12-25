@@ -52,6 +52,25 @@ Fields in an app file:
 - `facts`: the small tiles, `Label | value`.
 - Below the `---`: the introduction, then each `##` heading becomes a tile.
 
+## Sell prints
+
+Everything is in `content/prints.md`: photos, sizes, prices, delivery countries and the text tiles. The page, its nav link
+and the "Buy prints" button on the drone card appear on the live site only once every placeholder is filled in and every
+size has a live checkout link. Until then you can see it in `npm run dev`.
+
+1. Fill in the prices and every `[PLACEHOLDER]` in `content/prints.md`.
+2. Run `npm run stripe` and paste your Stripe **test** key. It makes a checkout link for each photo and size. Try one in
+   the preview with Stripe's test card.
+3. Run `npm run stripe` again with your **live** key, then commit and push `content/prints.md` and `content/print-links.json`.
+
+The key is never saved. Don't put it in any file here: this repository is public. The links are fine to publish.
+
+Changed a price, title, photo or country? Run `npm run stripe` again before pushing. It replaces only the links that
+changed and switches the old ones off. If you forget, the shop is left out of the live site rather than showing a wrong price.
+
+When an order comes in, the payment in Stripe names the photo and size. Order that print from the print company with the
+full-size original, after removing its location data.
+
 ## Card types
 
 | type      | what it is | fields |

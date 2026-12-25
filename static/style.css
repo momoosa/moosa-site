@@ -172,6 +172,19 @@ mark{background:var(--mark-bg);color:var(--mark-ink);font-weight:600;padding:.1e
 
 .foot{max-width:1344px;margin:0 auto;padding:28px 32px 32px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
 
+/* ==== Prints ==== */
+.prints{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.print{overflow:hidden;border-radius:28px;background:var(--tile);border:1px solid var(--tile-bd);box-shadow:inset 0 1px 0 var(--glass-hi),var(--card-sh)}
+.print img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.print>div{padding:20px 22px 22px}
+.print h2{margin-bottom:14px;font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-.03em}
+.size{display:flex;align-items:center;gap:12px;height:48px;margin-top:8px;padding:0 7px 0 18px;border-radius:99px;font-size:15px;background:var(--sec-bg);border:1px solid var(--sec-bd);transition:filter .22s var(--ease)}
+.size b{margin-left:auto}
+.size i{height:34px;padding:0 18px;border-radius:99px;display:inline-flex;align-items:center;font-style:normal;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,rgb(var(--teal-deep)),#157A7F)}
+a.size:hover{filter:brightness(1.12)}
+.size.soon i{color:inherit;background:none}
+.tile a{text-decoration:underline;text-underline-offset:3px}
+
 /* ==== Tablet: two cards per row ==== */
 @media (max-width:1100px){
   .grid>.tc{grid-column:span 6}
