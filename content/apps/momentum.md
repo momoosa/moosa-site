@@ -1,7 +1,7 @@
 ---
 title: Momentum
 kicker: iOS · Goals
-tagline: Turns the time you spend on yourself into the time you spend wasting.
+tagline: Earn your screen time by working on your goals.
 background: #0A7EA4, #065A76, #064A62
 strip: Goals that pay you back
 icon: momentum
