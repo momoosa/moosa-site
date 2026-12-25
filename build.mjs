@@ -35,10 +35,11 @@ function parse(src) {
   return { data, body: m[2].trim() };
 }
 
-// Tiny markdown: paragraphs, ## headings, - lists, **bold**, *italic*, [links](url)
+// Tiny markdown: paragraphs, ## headings, - lists, **bold**, *italic*, ==highlight==, [links](url)
 function inline(s) {
   return esc(s)
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/==([^=]+)==/g, '<mark>$1</mark>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }

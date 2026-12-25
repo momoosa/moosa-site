@@ -32,6 +32,7 @@ a:focus-visible,button:focus-visible{outline:3px solid rgb(var(--aqua));outline-
 .wrap{max-width:1344px;margin:0 auto;padding:0 24px 12px}
 .label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
 .lede{margin-top:12px;max-width:520px;font-size:22px;line-height:1.3;letter-spacing:-.01em;color:var(--mute)}
+mark{background:#FF0;color:#000}
 .glass{
   background:var(--glass-bg);border:1px solid var(--glass-bd);
   -webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);
