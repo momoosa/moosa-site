@@ -1,6 +1,6 @@
 ---
 type: media
-size: 8x2
+size: 8x3
 kicker: Drone · photo & video
 title: From above.
 name: Drone portfolio

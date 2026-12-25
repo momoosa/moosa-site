@@ -83,7 +83,7 @@ full-size original, after removing its location data.
 
 Text can use `**bold**`, `*italic*`, `==highlight==` and `[links](https://...)`.
 Buttons are `Label | link | primary` or `secondary`. `{{email}}` and other double braces are filled from `site.md`.
-Sizes that fill a row add up to 12 columns, such as three `4x3` cards, or `8x2` and `4x2`.
+Sizes that fill a row add up to 12 columns, such as three `4x3` cards, or `8x3` and `4x3`.
 
 ## Publishing
 
