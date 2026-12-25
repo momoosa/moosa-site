@@ -121,6 +121,9 @@ function build() {
     return c.length ? `background:${c.length > 1 ? `linear-gradient(168deg,${c.join(',')})` : c[0]};` : '';
   };
 
+  // Until `store:` is a real link, the App Store buttons say "Coming soon" and can't be clicked.
+  const inStore = d => /^https?:/.test(d.store || '');
+
   const look = d => `${d.text === 'dark' ? 'on-light' : 'keep-dark'}${d.glow ? ` glow-${d.glow}` : ''}`;
 
   // ----- shell -----
@@ -198,8 +201,7 @@ ${N > 1 ? `<div class="dots glass">${slides.map((_, i) => `<span class="dot" sty
       case 'hero':
         return `<section class="top"><div><p class="label">${esc(d.kicker || '')}</p><h1>${esc(d.title)}</h1><p class="lede">${text}</p>${btns(d.buttons, root)}</div>${d.avatar ? `<div class="av" aria-hidden="true">${esc(d.avatar)}</div>` : ''}</section>`;
       case 'app': {
-        // "Get" opens the App Store; until there is a store link the button opens the app's page.
-        const cta = (d.store && pill(d.cta || 'Get', d.store, root)) || pill('View', d.link, root);
+        const cta = inStore(d) ? pill(d.cta || 'Get', d.store, root) : '<span class="get soon">Coming soon</span>';
         return `<article class="tc ${look(d)}" style="${style}"><a class="tc-link" href="${esc(url(d.link, root))}" aria-label="${esc(d.title)}"></a><div class="tx"><p class="label">${esc(d.kicker || '')}</p><h2 class="tl">${esc(d.title)}</h2><p class="sb">${text}</p></div><div class="art">${visual(d, root)}</div>${strip(d, root, cta)}</article>`;
       }
       case 'media': {
@@ -255,7 +257,7 @@ ${N > 1 ? `<div class="dots glass">${slides.map((_, i) => `<span class="dot" sty
       title: `${d.title} · ${site.name}`, description: d.tagline || '', root,
       body: `<main class="wrap">
 <section class="app-hero"><div class="app-intro"><p class="label">${esc(d.kicker || '')}</p><h1>${esc(d.title)}</h1><p class="lede">${esc(d.tagline || '')}</p>${md(intro)}
-<div class="btns">${d.store ? btn(`View on the App Store|${d.store}|primary`, root) : ''}${btn(`All work|index.html|secondary`, root)}</div></div>
+<div class="btns">${inStore(d) ? btn(`View on the App Store|${d.store}|primary`, root) : '<span class="btn btn-secondary soon">Coming soon</span>'}${btn(`All work|index.html|secondary`, root)}</div></div>
 <div class="app-visual ${look(d)}" style="${paint(d)}">${visual(d, root)}</div></section>
 ${facts ? `<div class="facts">${facts}</div>` : ''}
 <div class="sections">${tiles}</div>

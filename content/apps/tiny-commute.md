@@ -7,7 +7,7 @@ text: dark
 strip: A playable canal city
 icon: tiny-commute
 visual: tiny-commute-scene
-store: [APP STORE LINK]
+store: coming soon
 facts:
   - Platform | iPhone and iPad
   - Cities | 7 planned, Gent playable

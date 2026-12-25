@@ -19,7 +19,7 @@ and prints a list of what is missing. So the site is safe to publish before ever
 | Add my CV                       | Save it as `static/cv.pdf` |
 | Add drone photos or videos      | Drop them in `static/drone/`. `01-knokke-coast.jpg` is captioned "Knokke coast" |
 | Change an app's text or colours | Edit `content/apps/<app>.md`. Its card, page and nav link all update |
-| Add an App Store link           | Set `store:` in `content/apps/<app>.md` |
+| Add an App Store link           | Replace `coming soon` after `store:` in `content/apps/<app>.md` with the link |
 | Use a real screenshot           | Save it in `static/apps/` and add `screenshot: apps/momentum.png` to the app's file |
 | Add an app                      | See below |
 | Reorder cards                   | Rename the files in `content/cards/`: the number is the order |
@@ -47,7 +47,7 @@ Fields in an app file:
 
 - `background`: one colour, or several separated by commas for a gradient. Add `text: dark` if it is light, or `glow: teal` for the teal glow.
 - `strip` and `icon`: the subtitle and icon in the frosted bar. `icon: momentum` is `templates/icons/momentum.svg`.
-- `store`: the App Store link behind the Get button. Until it is set, the published card shows View, which opens the app's page.
+- `store`: the App Store link behind the Get button. Until it is a real link, the buttons say "Coming soon" and can't be clicked.
 - The picture is `screenshot: apps/x.png` or `visual:` (a file name from `templates/visuals/`).
 - `facts`: the small tiles, `Label | value`.
 - Below the `---`: the introduction, then each `##` heading becomes a tile.

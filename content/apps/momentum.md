@@ -5,8 +5,8 @@ tagline: Earn your screen time by working on your goals.
 background: #0A7EA4, #065A76, #064A62
 strip: Goals that pay you back
 icon: momentum
-visual: momentum-phone
-store: [APP STORE LINK]
+screenshot: apps/momentum-screen.jpg
+store: coming soon
 facts:
   - Platform | iPhone
   - Signals | 5 per moment

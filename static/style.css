@@ -67,7 +67,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);font-weight:600;padding:.1e
 
 /* ==== Home: page header ==== */
 .top{max-width:1344px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:52px 32px 30px}
-.top .lede{line-height:1.45}
+.top .lede{line-height:1.7}
 .top h1{margin-top:6px;font-size:clamp(52px,7vw,92px);line-height:1;font-weight:800;letter-spacing:-.05em}
 .av{flex:none;width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0d7377,#3fd6db);border:2px solid rgba(255,255,255,.55);box-shadow:0 10px 30px -8px var(--shadow)}
 
@@ -91,12 +91,15 @@ mark{background:var(--mark-bg);color:var(--mark-ink);font-weight:600;padding:.1e
 .sn b,.sn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sn span{display:block;font-size:13px;opacity:.75}
 .get{pointer-events:auto;margin-left:auto;flex:none;height:32px;padding:0 20px;border-radius:99px;display:inline-flex;align-items:center;font-size:15px;font-weight:800;color:#0A6C8C;background:rgba(255,255,255,.94);transition:filter .22s var(--ease)}
 .get:hover{filter:brightness(.94)}
+.soon{cursor:default;opacity:.75}
+.get.soon{pointer-events:none;padding:0 14px;font-size:13px;font-weight:700;color:inherit;background:rgba(127,127,127,.28)}
+.btn.soon:hover{filter:none}
 
 /* `text: dark` (for light backgrounds) */
 .on-light{color:#1D1D1F;border-color:rgba(255,255,255,.5)}
 .on-light .label{color:#5A5D61;opacity:1}
 .on-light .st{background:rgba(255,255,255,.58);color:#1D1D1F;border-top-color:rgba(255,255,255,.8)}
-.on-light .get{background:#0B0C0E;color:#fff}.on-light .get:hover{filter:brightness(1.6)}
+.on-light .get:not(.soon){background:#0B0C0E;color:#fff}.on-light .get:not(.soon):hover{filter:brightness(1.6)}
 
 /* `glow: teal` */
 .glow-teal::before,.glow-teal::after{content:"";position:absolute;z-index:-1;pointer-events:none}
@@ -187,7 +190,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);font-weight:600;padding:.1e
   .grid>.tc-media{min-height:420px}.grid>.tc-text{min-height:300px}
   .slide .cap{bottom:148px}
   .tl{font-size:38px}.tc-text .tl{font-size:34px}
-  .scene{height:260px}
+  .scene{height:260px}.phone.shot{height:300px}
   .app-hero{grid-template-columns:minmax(0,1fr)}
   .app-intro{padding:28px;min-height:0}
   .app-visual{min-height:320px}.app-visual .phone{height:270px}
