@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acorn Privacy Policy</title>
+<meta name="claude:search" content="The privacy policy for Acorn, a shared grocery list app for iPhone and Apple Watch. It explains in plain language that the app collects no data, keeps lists on the device and in the user's own iCloud, and covers sharing, camera use, promo folders, purchases and deletion. A warm, illustrated legal page with a squirrel in a shopping basket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, plain-spoken, reassuring; a legal page that reads like a friendly note.
+   IDEA: the app's own icon world: a squirrel keeping your groceries in its basket, nothing leaves it.
+   PICTURE: the squirrel in its red basket, and a small map of where your list goes (your devices, your iCloud, people you share with).
+   COLOUR and TYPE: warm cream ground, basket red as the accent, squirrel orange as support; Nunito, rounded like the app.
+   LAYOUT: one hero band with the promise and the squirrel, an "at a glance" strip, then a single readable column of sections. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4e8d8,#1f1611);--paper:light-dark(#fffaf3,#2b1f17);--ink:light-dark(#3b2416,#f4e8d8);
+  --soft:light-dark(#6e5444,#c9b29c);--red:light-dark(#c92d29,#ef5a52);--orange:#c8642c;--line:light-dark(#e6d4bd,#3d2d22);--green:light-dark(#3f8a3a,#7cc474)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,ui-rounded,system-ui,sans-serif;font-weight:500;overflow-x:clip}
+a{color:var(--red);font-weight:700}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:900;text-wrap:balance}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--soft);margin:0 0 18px;max-width:34em}
+.meta{font-size:14px;color:var(--soft);margin:0}
+.art svg{width:100%;height:auto;display:block;max-width:420px;margin-inline:auto}
+.glance{background:var(--paper);border-block:1px solid var(--line)}
+.glance ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px 28px;max-width:1040px}
+.glance li{display:flex;gap:12px;align-items:flex-start}
+.glance b{display:block;font-size:17px;font-weight:800}
+.glance span{font-size:15px;color:var(--soft)}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;margin-top:2px}
+.map{max-width:760px;margin:0 auto}
+.map svg{width:100%;height:auto;display:block}
+.map p{text-align:center;color:var(--soft);font-size:15px;margin:10px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;max-width:760px;margin:0 auto 8px}
+.toc a{flex:none;font-size:14px;text-decoration:none;padding:7px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.toc a:hover,.toc a:focus-visible{border-color:var(--red);outline:none}
+article{max-width:760px;margin:0 auto}
+h2{font-size:24px;line-height:1.2;margin:40px 0 10px;font-weight:900;scroll-margin-top:24px}
+h2::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--orange);margin-right:10px;vertical-align:2px}
+article p,article li{max-width:68ch}
+article ul{padding-left:1.2em}
+article li{margin:6px 0}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0}
+.blank{background:light-dark(#fff1c2,#4a3b12);border-radius:6px;padding:1px 6px;font-weight:700}
+footer{color:var(--soft);font-size:14px;text-align:center}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1}.art svg{max-width:280px}}
+@media(prefers-reduced-motion:no-preference){.tail{transform-origin:640px 520px;animation:wag 2.4s ease-in-out infinite alternate}}
+@keyframes wag{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Acorn keeps your list to itself</h1>
+      <p class="lede">Acorn has no accounts, no ads, no analytics and no servers of its own. Your grocery list lives on your devices and in your own iCloud, and only the people you choose to share it with can see it.</p>
+      <p class="meta">Privacy policy for the Acorn app on iPhone and Apple Watch. Effective 22 December 2026.</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="140 120 740 740">
+        <g class="tail"><path d="M600 520C520 360 540 170 640 150C745 125 838 210 835 330C832 440 790 520 740 520Z" fill="#c8642c"/></g>
+        <path d="M405 325 418 205 495 300Z M515 300 578 198 602 318Z" fill="#c8642c"/>
+        <path d="M428 296 432 243 460 287Z M545 285 572 240 578 298Z" fill="#e5925a"/>
+        <circle cx="493" cy="398" r="113" fill="#c8642c"/>
+        <ellipse cx="483" cy="445" rx="52" ry="38" fill="#edb98a"/>
+        <circle cx="446" cy="385" r="17" fill="#2b1a10"/><circle cx="536" cy="385" r="17" fill="#2b1a10"/>
+        <circle cx="451" cy="380" r="6" fill="#fff"/><circle cx="541" cy="380" r="6" fill="#fff"/>
+        <circle cx="483" cy="427" r="12" fill="#2b1a10"/>
+        <path d="M160 340C172 300 222 296 236 330L300 525H230Z" fill="#e0a85a"/>
+        <path d="M168 362 213 324M181 416 230 378M198 470 246 432" stroke="#b87a35" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="324" cy="526" r="50" fill="#d83f3b"/><ellipse cx="352" cy="464" rx="24" ry="12" fill="#5ba552"/>
+        <path d="M676 525 702 372 744 525Z M742 525 775 400 798 525Z" fill="#ee8a2e"/>
+        <path d="M702 370C680 320 685 296 720 300C740 300 738 330 728 344M775 398C762 360 768 336 790 340C816 344 812 370 800 388" fill="none" stroke="#5ba552" stroke-width="18" stroke-linecap="round"/>
+        <path d="M205 560H820L776 800Q770 832 740 832H285Q255 832 249 800Z" fill="#d6312d"/>
+        <rect x="173" y="521" width="678" height="56" rx="28" fill="#b5221f"/>
+        <g fill="#a82020"><rect x="305" y="615" width="75" height="52" rx="14"/><rect x="418" y="615" width="75" height="52" rx="14"/><rect x="531" y="615" width="75" height="52" rx="14"/><rect x="644" y="615" width="75" height="52" rx="14"/><rect x="324" y="710" width="75" height="52" rx="14"/><rect x="437" y="710" width="75" height="52" rx="14"/><rect x="550" y="710" width="75" height="52" rx="14"/><rect x="644" y="710" width="66" height="52" rx="14"/></g>
+        <ellipse cx="399" cy="508" rx="39" ry="24" fill="#c8642c"/><ellipse cx="579" cy="508" rx="39" ry="24" fill="#c8642c"/>
+        <circle cx="644" cy="508" r="38" fill="#d69e62"/><path d="M602 486Q644 432 686 486Z" fill="#7a4a28"/>
+        <path d="M182 540C140 460 160 432 230 416M842 540C884 460 864 432 794 416" fill="none" stroke="#3a3a3a" stroke-width="30" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="glance band" aria-label="At a glance">
+  <ul>
+    <li><span class="dot">✓</span><div><b>No data collected</b><span>The developer receives nothing about you or your list.</span></div></li>
+    <li><span class="dot">✓</span><div><b>No ads or tracking</b><span>No analytics, advertising or third-party SDKs.</span></div></li>
+    <li><span class="dot">✓</span><div><b>Your iCloud, your data</b><span>Sync runs through Apple iCloud under your Apple ID.</span></div></li>
+    <li><span class="dot">✓</span><div><b>You choose who sees it</b><span>Only people you share a list with can see it.</span></div></li>
+  </ul>
+</section>
+
+<section class="band" aria-label="Where your list goes">
+  <div class="map">
+    <svg viewBox="0 0 760 230" role="img" aria-label="Your iPhone and Apple Watch sync with your own iCloud. People you share with see the shared list through iCloud. Acorn's developer has no server and sees nothing.">
+      <g font-family="Nunito, sans-serif" font-weight="800" text-anchor="middle">
+        <rect x="20" y="60" width="180" height="96" rx="22" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+        <text x="110" y="102" font-size="18" fill="var(--ink)">Your iPhone</text>
+        <text x="110" y="126" font-size="14" fill="var(--soft)" font-weight="600">and Apple Watch</text>
+        <rect x="290" y="60" width="180" height="96" rx="22" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+        <text x="380" y="102" font-size="18" fill="var(--ink)">Your iCloud</text>
+        <text x="380" y="126" font-size="14" fill="var(--soft)" font-weight="600">run by Apple</text>
+        <rect x="560" y="60" width="180" height="96" rx="22" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+        <text x="650" y="102" font-size="18" fill="var(--ink)">People you share</text>
+        <text x="650" y="126" font-size="14" fill="var(--soft)" font-weight="600">with, if any</text>
+        <path d="M204 108H286M286 108l-12-8M286 108l-12 8M204 108l12-8M204 108l12 8" stroke="var(--green)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M474 108H556M556 108l-12-8M556 108l-12 8M474 108l12-8M474 108l12 8" stroke="var(--green)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>
+        <rect x="290" y="186" width="180" height="36" rx="18" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 6"/>
+        <text x="380" y="210" font-size="14" fill="var(--red)">No Acorn server</text>
+      </g>
+    </svg>
+    <p>Everything travels between your devices, Apple's iCloud, and anyone you invite. Nothing goes to the developer.</p>
+  </div>
+</section>
+
+<main class="band" style="padding-top:0">
+  <nav class="toc" aria-label="Sections">
+    <a href="#what">What Acorn stores</a><a href="#icloud">iCloud sync</a><a href="#sharing">Sharing</a><a href="#camera">Camera</a><a href="#barcodes">Barcodes</a><a href="#reminders">Reminders</a><a href="#folders">Promo folders</a><a href="#siri">Siri and widgets</a><a href="#purchases">Purchases</a><a href="#delete">Deleting data</a><a href="#rights">Your rights</a><a href="#contact">Contact</a>
+  </nav>
+  <article>
+    <h2 id="what">What Acorn stores</h2>
+    <p>To work as a grocery list, Acorn keeps the things you put into it:</p>
+    <ul>
+      <li>Items on your list, with quantities, sizes, promotions, notes, prices and any photo you attach.</li>
+      <li>Your stores, their colours, currencies and folder links.</li>
+      <li>The name you type in Settings, shown on items you add, buy or delete so others on a shared list can see who did it.</li>
+      <li>A price history of what you paid, and a log of deleted items so they can be restored (kept for up to 60 days).</li>
+    </ul>
+    <p>This is stored on your device. Acorn does not collect your location, contacts, health data, advertising identifier or browsing history, and it has no account to sign up for.</p>
+
+    <h2 id="icloud">iCloud sync</h2>
+    <p>Acorn syncs your list between your devices using Apple's iCloud (CloudKit). The data is kept in the private iCloud database of your own Apple ID, protected by Apple, and counts toward your iCloud storage. The developer cannot read it. If you are not signed in to iCloud, your list simply stays on the device. Apple's handling of iCloud data is described in <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
+
+    <h2 id="sharing">Sharing a list</h2>
+    <p>If you share your list, the people you invite can see and change everything on it, including the names shown as having added, bought or deleted items. Sharing uses Apple's iCloud sharing, and you can stop sharing, remove a person, or leave a list someone shared with you at any time from Share List in the app. When sharing stops, others no longer receive your list.</p>
+
+    <h2 id="camera">Camera and photos</h2>
+    <p>Acorn asks for camera access only when you choose to photograph a supermarket offer, a price label or a receipt, or to scan a barcode. The text in the photo is read on your device using Apple's built-in text recognition; the photo is not uploaded anywhere for this. A photo you keep on an item is stored with that item, on your device and in your iCloud.</p>
+
+    <h2 id="barcodes">Barcodes</h2>
+    <p>When you scan or type a product's barcode, Acorn looks up its name and size in <a href="https://world.openfoodfacts.org">Open Food Facts</a>, a free public product database. Only the barcode number is sent, not your name or your list. As with any website, Open Food Facts can see the internet address the request comes from, and handles it under its own <a href="https://world.openfoodfacts.org/privacy">privacy policy</a>. Barcodes you add are remembered on your device, so scanning them again needs no lookup.</p>
+
+    <h2 id="reminders">Promo reminders</h2>
+    <p>If you turn on promo reminders, your device plans the notifications itself from your list. They do not go through a server.</p>
+
+    <h2 id="folders">Promo folders</h2>
+    <p>The Promo Folders screen shows supermarket websites, such as Delhaize, Albert Heijn, Colruyt and Aldi, or links you add, inside the app. When you search there, what you type is sent to each store's own website to show its results. These pages are loaded directly from those websites, which may use cookies and collect information under their own privacy policies. Acorn does not read, record or send what you view there. When you capture an offer from a folder, the snapshot stays on your device.</p>
+
+    <h2 id="siri">Siri, Shortcuts, widgets and Apple Watch</h2>
+    <p>Siri and Shortcuts actions (adding, ticking off or listing items) run on your device. What you say to Siri is handled by Apple under its own policy. The Lock Screen shopping view, widgets and the Apple Watch app show your list from your own devices and iCloud only.</p>
+
+    <h2 id="purchases">Acorn Plus purchases</h2>
+    <p>Acorn Plus is sold through the Apple App Store. Apple handles the payment, and the developer never receives your payment details, name or email address. The app checks whether you have Acorn Plus on your device, using Apple's StoreKit. If you buy through Family Sharing, Apple makes it available to your family group. You can manage or cancel a subscription in the Settings app under your name, then Subscriptions.</p>
+
+    <h2 id="delete">Keeping and deleting your data</h2>
+    <ul>
+      <li>Delete items in the app at any time. Deleted items stay in Settings, Deleted Items, for up to 60 days so you can restore them, and you can clear that log yourself.</li>
+      <li>Deleting the app removes the data stored on that device.</li>
+      <li>To remove Acorn's data from iCloud, open the Settings app, tap your name, then iCloud, Manage Account Storage (or Manage Storage), choose Acorn and delete its data.</li>
+    </ul>
+
+    <h2 id="rights">Your rights</h2>
+    <p>Because the developer does not collect or hold any of your personal data, there is nothing for us to access, correct, export or delete on our side; all of it is under your control on your devices and in your iCloud account. If you live in the European Union or the United Kingdom, you keep your rights under the GDPR, including the right to complain to your data protection authority. For data held in iCloud, Apple is responsible and you can contact Apple through its privacy page.</p>
+    <p>Acorn is a general-audience app and is not directed at children under 13.</p>
+
+    <h2 id="changes">Changes to this policy</h2>
+    <p>If Acorn starts handling data differently, this page will be updated before the change and the date at the top will change with it.</p>
+
+    <h2 id="contact">Contact</h2>
+    <div class="note">
+      <p style="margin:0">Questions about this policy or your privacy in Acorn: <a href="mailto:support@moosa.io">support@moosa.io</a></p>
+    </div>
+  </article>
+</main>
+
+<footer class="band">Acorn grocery list · Privacy policy · Effective 22 December 2026</footer>
+
+</body>
+</html>

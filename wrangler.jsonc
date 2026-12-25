@@ -1,0 +1,6 @@
+{
+	// Cloudflare runs `npm run build` and serves the files in dist/. The name must match the Worker in the dashboard.
+	"name": "astrodeck",
+	"compatibility_date": "2026-05-06",
+	"assets": { "directory": "./dist" }
+}
