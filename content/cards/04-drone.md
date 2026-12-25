@@ -3,12 +3,13 @@ type: media
 size: 8x3
 kicker: Drone · photo & video
 title: From above.
-name: Drone portfolio
-strip: Photos and video, from above
+name: Drone shoots
+strip: Available for hire
 icon: drone
 seconds: 6
 buttons:
-  - See it | {{drone}} | primary
+  - Hire me | mailto:{{email}}?subject=Drone%20shoot
+  - See it | {{drone}}
 ---
 Drop photos and short videos into static/drone/ and they appear here, captioned by
 file name (01-knokke-coast.jpg shows as "Knokke coast"). For your own captions or order,

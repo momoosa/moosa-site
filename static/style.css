@@ -67,7 +67,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);font-weight:600;padding:.1e
 
 /* ==== Home: page header ==== */
 .top{max-width:1344px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:32px 32px 22px}
-.top .lede{margin-top:8px;max-width:720px;font-size:18px;line-height:1.7}
+.top .lede{margin-top:8px;max-width:760px;font-size:18px;line-height:1.7}
 .top .btns{margin-top:14px}
 .top .btn{height:38px;padding:0 20px;font-size:14px}
 .top h1{margin-top:4px;font-size:clamp(40px,4.4vw,56px);line-height:1;font-weight:800;letter-spacing:-.05em}
@@ -93,6 +93,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);font-weight:600;padding:.1e
 .sn b,.sn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sn span{display:block;font-size:13px;opacity:.75}
 .get{pointer-events:auto;margin-left:auto;flex:none;height:32px;padding:0 20px;border-radius:99px;display:inline-flex;align-items:center;font-size:15px;font-weight:800;color:#0A6C8C;background:rgba(255,255,255,.94);transition:filter .22s var(--ease)}
 .get:hover{filter:brightness(.94)}
+.get+.get{margin-left:-4px}
 .soon{cursor:default;opacity:.75}
 .get.soon{pointer-events:none;padding:0 14px;font-size:13px;font-weight:700;color:inherit;background:rgba(127,127,127,.28)}
 .btn.soon:hover{filter:none}
@@ -205,6 +206,7 @@ a.size:hover{filter:brightness(1.12)}
   .grid>.tc{grid-column:auto;grid-row:auto;min-height:540px}
   .grid>.tc-media{min-height:420px}.grid>.tc-text{min-height:300px}
   .slide .cap{bottom:148px}
+  .get+.get{display:none}
   .tl{font-size:38px}.tc-text .tl{font-size:34px}
   .scene{height:260px}.phone.shot{height:300px}
   .app-hero{grid-template-columns:minmax(0,1fr)}

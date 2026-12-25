@@ -218,14 +218,15 @@ ${N > 1 ? `<div class="dots glass">${slides.map((_, i) => `<span class="dot" sty
     const text = c.body ? inline(sub(c.body)).replace(/\n/g, '<br>') : '';
     switch (type) {
       case 'hero':
-        return `<section class="top"><div><p class="label">${esc(d.kicker || '')}</p><h1>${esc(d.title)}</h1><p class="lede">${text}</p>${btns(d.buttons, root)}</div>${d.avatar ? `<div class="av" aria-hidden="true">${esc(d.avatar)}</div>` : ''}</section>`;
+        return `<section class="top"><div>${d.kicker ? `<p class="label">${esc(d.kicker)}</p>` : ''}<h1>${esc(d.title)}</h1><p class="lede">${text}</p>${btns(d.buttons, root)}</div>${d.avatar ? `<div class="av" aria-hidden="true">${esc(d.avatar)}</div>` : ''}</section>`;
       case 'app': {
         const cta = inStore(d) ? pill(d.cta || 'Get', d.store, root) : '<span class="get soon">Coming soon</span>';
         return `<article class="tc ${look(d)}" style="${style}"><a class="tc-link" href="${esc(url(d.link, root))}" aria-label="${esc(d.title)}"></a><div class="tx"><p class="label">${esc(d.kicker || '')}</p><h2 class="tl">${esc(d.title)}</h2><p class="sb">${text}</p></div><div class="art">${visual(d, root)}</div>${strip(d, root, cta)}</article>`;
       }
       case 'media': {
-        const [label, href] = (list(d.buttons)[0] || '').split('|').map(s => s.trim());
-        return `<article class="tc tc-media keep-dark" style="${style}">${mediaCard(d, root)}${strip(d, root, showShop ? pill('Buy prints', 'prints/', root) : href ? pill(label, href, root) : '')}</article>`;
+        const pills = list(d.buttons).map(b => { const [label, href] = b.split('|').map(s => s.trim()); return pill(label, href, root); });
+        if (showShop) pills.unshift(pill('Buy prints', 'prints/', root));
+        return `<article class="tc tc-media keep-dark" style="${style}">${mediaCard(d, root)}${strip(d, root, pills.join(''))}</article>`;
       }
       case 'contact': {
         const b = list(d.buttons).map(x => btn(x, root)).join('');

@@ -77,7 +77,7 @@ full-size original, after removing its location data.
 |-----------|------------|--------|
 | `hero`    | the page header | kicker, title, buttons, avatar (a letter), text |
 | `app`     | a tall app card | app, plus any app field you want to override on the card; `cta` changes "Get" |
-| `media`   | the drone card | kicker, title, name, strip, icon, buttons (the first is used), seconds, media (optional list of `file \| caption`) |
+| `media`   | the drone card | kicker, title, name, strip, icon, buttons (phones show only the first), seconds, media (optional list of `file \| caption`) |
 | `text`    | a statement | kicker, grad (`lime` or `orange`), text |
 | `contact` | the buttons under the cards | buttons |
 
