@@ -6,7 +6,7 @@ strip: Packing lists that draft themselves
 icon: acorn-alpaca
 background: #0B1214
 glow: teal
-visual: alpaca-lists
+screenshot: apps/alpaca-screen.jpg
 store: coming soon
 facts:
   - Platform | iOS
